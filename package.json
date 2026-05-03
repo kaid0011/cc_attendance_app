@@ -7,16 +7,23 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "build-apk": "quasar build -m capacitor -T android && powershell -Command \"Copy-Item 'src-capacitor/android/app/build/outputs/apk/release/app-release-unsigned.apk' -Destination './CC_Attendance_2026.apk' -Force\"",
     "test": "echo \"No test specified\" && exit 0",
     "dev": "quasar dev",
     "build": "quasar build",
     "postinstall": "quasar prepare"
   },
   "dependencies": {
-    "pinia": "^3.0.1",
+    "@capacitor/android": "^8.3.1",
+    "@capacitor/cli": "^8.3.1",
+    "@capacitor/core": "^8.3.1",
+    "@capgo/capacitor-wifi": "^8.1.10",
     "@quasar/extras": "^1.16.4",
+    "@supabase/supabase-js": "^2.103.1",
+    "pinia": "^3.0.1",
     "quasar": "^2.16.0",
     "vue": "^3.5.22",
+    "vue-qrcode-reader": "^5.7.3",
     "vue-router": "^5.0.3"
   },
   "devDependencies": {
